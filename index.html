@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>FluxPath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <div class="brand-lockup" aria-label="FluxPath">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M8 24V8h8v8h8V8" />
+              <circle cx="8" cy="24" r="2.5" />
+              <circle cx="24" cy="8" r="2.5" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>FluxPath</strong>
+          </span>
+        </div>
+        <button class="profile-button" id="profileButton" type="button" aria-label="Edit player name">
+          <span class="avatar" id="avatar">E</span>
+          <span class="profile-copy">
+            <span class="greeting" id="greeting">Hi, Explorer</span>
+            <span class="profile-level" id="profileLevel">Level 1</span>
+          </span>
+        </button>
+        <button class="icon-button" id="settingsButton" type="button" aria-label="Open settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V19.6h-2v-.08A1.7 1.7 0 0 0 12.38 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.42 15a1.7 1.7 0 0 0-1.56-1.03H7.8v-2h.06A1.7 1.7 0 0 0 9.42 10.94a1.7 1.7 0 0 0-.34-1.88L9.02 9l1.42-1.42.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 13.41 6.4v-.08h2v.08A1.7 1.7 0 0 0 16.44 8a1.7 1.7 0 0 0 1.88-.34l.06-.06L19.8 9l-.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 20.96 12v.08h.04v2h-.04A1.7 1.7 0 0 0 19.4 15Z" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="game-layout">
+        <div class="game-primary">
+          <div class="quote-banner">
+            <svg class="quote-icon" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 1.5 12 8l6.5 2-6.5 2-2 6.5L8 12l-6.5-2L8 8l2-6.5Z" />
+            </svg>
+            <span id="quoteBanner">Every tangled grid hides one clean thread.</span>
+          </div>
+
+          <section class="play-card" aria-label="Current puzzle">
+            <div class="level-strip" aria-label="Level status">
+              <div class="level-chip">
+                <span class="level-spark" aria-hidden="true"></span>
+                <strong id="levelLabel">LEVEL 1</strong>
+              </div>
+              <div class="timer-pill" aria-label="Time elapsed">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 1.5M9 2h6" /></svg>
+                <span class="timer" id="timer">00:00</span>
+              </div>
+            </div>
+
+            <section class="board-wrap" aria-label="Puzzle board">
+              <div class="board" id="board"></div>
+            </section>
+
+            <section class="progress-block" aria-label="Puzzle progress">
+              <div class="progress-row">
+                <span id="progressText">1 / 16 cells filled</span>
+                <strong id="progressPercent">6%</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <span id="progressBar"></span>
+              </div>
+              <span class="progress-dots" id="progressDots" aria-hidden="true"></span>
+            </section>
+
+            <nav class="action-pill" aria-label="Puzzle controls">
+              <button id="undoButton" type="button" class="action-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M5 12h8a6 6 0 0 1 6 6" /></svg>
+                <span>Undo</span>
+                <small>One step back</small>
+              </button>
+              <span class="divider"></span>
+              <button id="resetButton" type="button" class="action-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" /></svg>
+                <span>Reset</span>
+                <small>Start fresh</small>
+              </button>
+              <span class="divider"></span>
+              <button id="hintButton" type="button" class="action-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-1.12.82-1.5 1.5-1.5 2.5h-4c0-1-.38-1.68-1.5-2.5Z" /></svg>
+                <span>Hint</span>
+                <small>Find your way</small>
+              </button>
+            </nav>
+          </section>
+        </div>
+
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <div class="modal-card welcome-card">
+        <div class="modal-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M10 24c0-7.7 6.3-14 14-14s14 6.3 14 14-6.3 14-14 14" />
+            <circle cx="24" cy="24" r="4" />
+          </svg>
+        </div>
+        <p class="eyebrow">WELCOME TO FLUXPATH</p>
+        <h1 id="welcomeTitle">Before we begin…</h1>
+        <p>What should we call you?</p>
+        <label class="name-field">
+          <input id="nameInput" maxlength="20" value="Explorer" aria-label="Player name" />
+          <span id="nameCount">8 / 20</span>
+        </label>
+        <button class="primary-button" id="startButton" type="button">Start puzzling</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-card settings-card">
+        <div class="modal-heading">
+          <h2 id="settingsTitle">Settings</h2>
+          <button class="close-button" id="closeSettings" type="button" aria-label="Close settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="settings-section">
+          <div class="section-heading">
+            <span>Profiles</span>
+            <button class="text-button" id="addProfileButton" type="button">+ Add profile</button>
+          </div>
+          <div class="profile-list" id="profileList"></div>
+        </div>
+        <label class="settings-name">
+          <span>Player name</span>
+          <input id="settingsNameInput" maxlength="20" />
+        </label>
+        <div class="settings-section theme-section">
+          <span class="settings-label">Appearance</span>
+          <div class="theme-options" role="radiogroup" aria-label="Theme">
+            <button type="button" data-theme-option="light" role="radio">White</button>
+            <button type="button" data-theme-option="dark" role="radio">Dark</button>
+            <button type="button" data-theme-option="auto" role="radio">Auto</button>
+          </div>
+        </div>
+        <button class="primary-button" id="saveNameButton" type="button">Save name</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="modal-card success-card">
+        <div class="success-mark">✓</div>
+        <p class="eyebrow">PUZZLE COMPLETE</p>
+        <h2 id="successTitle">Great job, Explorer!</h2>
+        <p class="success-time" id="successTime">Solved in 00:00</p>
+        <p class="next-quote" id="nextQuote">“Small steps, full board, clear mind.”</p>
+        <button class="primary-button" id="nextPuzzleButton" type="button">Next puzzle</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
